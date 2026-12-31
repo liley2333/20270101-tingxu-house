@@ -1,0 +1,10 @@
+在空工作目录中使用以下脚本可再生成设计数据。先将此目录的脚本复制到工作目录根部，并准备 House/media、House/drawings、House/model 子目录。请在副本上运行，避免覆盖交付件。
+设计数据以米为单位，design.py 原点在房屋西南角首层，X 向东，Y 向北。标高与层号见 base。
+原环境为 Windows，Python 3.12，Blender 4.3.2，FFmpeg、Poppler 的 pdftoppm 在系统路径中。中文字体用微软雅黑和宋体。
+Python 库包括 ezdxf、fonttools、pyparsing、numpy、Pillow、reportlab、pypdf、opencv-python-headless。
+1. 运行 python plans.py 生成 DXF 和 A3 图册。网页缩略图由 pdftoppm -scale-to 1600 -png House/drawings/Atlas.pdf House/drawings/A 生成。
+2. 运行 blender -b --factory-startup -P build.py 生成模型。
+3. 运行 blender -b House/model/Courtyard.blend -P views.py -- front aerial court living tea master roof game gym collection cinema p1 p2 p3 p4 p5 渲染视图与全景。每个机位可单独运行。
+4. 运行 blender -b House/model/Courtyard.blend -P axo.py 生成四张轴测。
+5. 所有视图到齐后，分别运行 python assets.py、python film.py、python book.py 生成网页模型和全景数据、视频与汇报册。保留交付包原有的 HTML、CSS、JS 和许可文件。
+网页三维采用 Three.js r160，本地运行，随附 MIT 许可证。
