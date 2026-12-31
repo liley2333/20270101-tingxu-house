@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="media/mark.svg"><title>庭序 · 20270101 | 院落住宅设计</title>
+<link rel="stylesheet" href="media/style.css"></head>
+<body><header>
+<a href="#top" class="brand"><svg viewBox="0 0 40 40" width="37" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 36V12H12V4H37V36ZM8 36V18H30V36M16 36V25H23V36M12 12H37M31 12V4"/></svg><b>庭 序</b></a>
+<nav><a href="#gallery">效果图</a><a href="#plans">图纸</a><a href="cad.html">CAD</a><a href="#model">三维分层</a><a href="#visit">全景看房</a><a href="#movie">漫游</a></nav>
+<a href="#files" class="files">项目文件　↓</a></header>
+<main id="top">
+<section class="hero">
+<div class="intro"><small>COURTYARD HOUSE &nbsp; / &nbsp; 01</small>
+<h1>庭 序</h1>
+<h2>一半是家，一半是庭院。</h2>
+<p>从菜畦和水边的长凳出发，穿过会客厅，沿楼梯走向日光露台。这座向南的家，把待客、休息和爱好安放在不同楼层。</p>
+<div class="links"><a href="#visit">进入全景看房 <span>↗</span></a><a href="#plans">看平面图</a></div>
+<small class="meta">2027.01.01 &nbsp; / &nbsp; 私宅建筑与庭院概念方案</small></div>
+<div class="cover"><img src="media/front.webp" fetchpriority="high" alt="南立面与入户庭院"><button onclick="gallery(0,true)" aria-label="放大南立面">＋</button></div>
+</section>
+<div class="numbers"><div><b>300 <em>㎡</em></b>宅基地</div><div><b>150 <em>㎡</em></b>建筑占地</div><div><b>150 <em>㎡</em></b>院落及通道</div><div><b>3 + 1</b>地上与地下</div><div><b>57.5 <em>㎡</em></b>南向露台</div></div>
+<section id="gallery" class="wrap">
+<div class="head"><div><small>01　 /　 SPACES</small><h2>从院落走进家</h2></div><div id="galleryNav" class="tabs"></div></div>
+<div class="galleryGrid">
+<button class="bigimg" id="openGallery"><img loading="lazy" id="galleryImg" alt=""><span>全屏查看　↗</span></button>
+<aside><small id="indexN"></small><h3 id="galleryTitle"></h3><p id="galleryText"></p>
+<div class="arrows"><button onclick="gallery(g-1)" aria-label="上一张">←</button><button onclick="gallery(g+1)" aria-label="下一张">→</button></div></aside>
+</div></section>
+<section id="plans" class="paper"><div class="wrap">
+<div class="head"><div><small>02　 /　 DRAWINGS</small><h2>建筑与庭院图纸</h2></div><a href="drawings/Atlas.pdf" target="_blank">打开 A3 图册 ↗</a></div>
+<div class="planGrid"><div><a id="cadOpen" class="cadLink" href="cad.html#1">在线查看 CAD　↗</a><div id="drawingNav"></div><p>假设用地为 15 × 20 米，南侧临路。尺寸单位为毫米，标高单位为米。点击预览图放大，进入 CAD 后可切换图层或测距。</p></div><button class="bigimg" id="openPlan"><img loading="lazy" id="drawing" src="drawings/A-1.png" alt="总平面图"><span>放大图纸　＋</span></button></div>
+</div></section>
+<section id="model" class="wrap"><div class="head"><div><small>03　 /　 STUDY MODEL</small><h2>拆开看每一层</h2></div><div class="tabs" id="modelNav"></div></div>
+<div class="stage" id="stage"><div id="modelArea"></div>
+<div class="control"><button onclick="zoomM(1.14)">＋</button><button onclick="zoomM(.88)">−</button><button onclick="setFloor(activeFloor)">复位</button><button onclick="fullscreen('stage')">全屏</button></div>
+<div id="stageLabel">拖动旋转　·　双指或滚轮缩放</div></div>
+<div class="floorInfo"><div><h3 id="floorTitle"></h3><p id="floorText"></p></div><button id="iso" onclick="openImage('media/ax'+(activeFloor+1)+'.png','分层轴测示意')">查看轴测图 ↗</button></div>
+</section>
+<section id="visit" class="dark"><div class="wrap">
+<div class="head"><div><small>04　 /　 360° TOUR</small><h2>站在房间里看</h2></div><div class="tabs" id="panoNav"></div></div>
+<div class="stage" id="pano"><canvas id="sphere" aria-label="可拖动全景" tabindex="0"></canvas>
+<div id="loading">正在准备全景</div>
+<div class="control"><button onclick="fov(-9)">＋</button><button onclick="fov(9)">−</button><button onclick="choose(pos)">复位</button><button onclick="fullscreen('pano')">全屏</button></div>
+<button id="nextPoint" onclick="choose((pos+1)%spots.length)"></button></div>
+<p>单指或鼠标拖动环视，双指或滚轮缩放。选择场景名称或画面右下角的箭头移步。</p>
+</div></section>
+<section id="movie" class="wrap"><div class="head"><div><small>05　 /　 SHORT FILM</small><h2>五个停驻点，一次漫游</h2></div><a href="media/Tour.mp4" download>保存影片 ↓</a></div>
+<video controls playsinline preload="none" poster="media/aerial.webp" src="media/Tour.mp4"></video>
+</section>
+<section id="files" class="paper"><div class="wrap">
+<div class="head"><div><small>06　 /　 ARCHIVE</small><h2>项目文件</h2></div><small>R 01　 /　 2027.01.01</small></div>
+<a class="cadLink" href="https://github.com/liley2333/20270101-tingxu-house/archive/refs/heads/main.zip">下载全部项目　·　ZIP　↓</a><div class="downloads"><a href="cad.html">CAD 在线查看<small>图层　/　测距</small>↗</a><a href="https://github.com/liley2333/20270101-tingxu-house" target="_blank" rel="noopener">浏览项目仓库<small>GITHUB</small>↗</a><a href="drawings/Atlas.pdf" target="_blank">设计图册<small>PDF　 /　 8 张 A3</small>↗</a><a href="drawings/Courtyard.dxf" download>分层 CAD 总图<small>DXF　 /　 1∶1 毫米</small>↓</a><a href="model/Courtyard.blend" download>可编辑模型<small>BLENDER　 /　 4.3</small>↓</a><a href="drawings/Portfolio.pdf" target="_blank">设计汇报册<small>PDF　 /　 效果图与图纸</small>↗</a><a href="media/Tour.mp4" download>漫游影片<small>MP4　 /　 1080P</small>↓</a><a href="Guide.txt" target="_blank">设计说明与交付清单<small>TXT　 /　 中文</small>↗</a></div>
+<details id="assets"><summary>按文件下载　/　原尺寸效果图、全景、工程与脚本</summary><div class="downloads" id="allFiles"></div></details><p>本方案用于空间推敲与业主讨论。场地、道路、树木和远景为设计假设。建造前须核实宅基地红线、当地审批、地质与地下水、建筑结构、消防疏散及给排水条件。概念图不可直接用于施工。</p></div></section>
+</main><footer>庭序　 /　 COURTYARD HOUSE <a href="#top">返回顶部　↑</a></footer>
+<dialog id="light"><div id="large"><img id="zoomImg" alt=""></div><div class="bar"><b id="lightTitle"></b><button onclick="magnify(1.25)">＋</button><button onclick="magnify(.8)">−</button><button onclick="magnify(0)">适合窗口</button><button onclick="document.querySelector('#light').close()">关闭 ×</button></div></dialog>
+<script src="media/app.js"></script><script src="media/archive.js"></script></body></html>
+
+
