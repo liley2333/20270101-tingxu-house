@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="media/mark.svg"><title>庭序 · 20270101 | 院落住宅设计</title>
-<link rel="stylesheet" href="media/style.css"></head>
+<link rel="icon" href="media/mark.svg"><title>庭序 · 20270101 · VR | 院落住宅设计</title>
+<link rel="stylesheet" href="media/style.css"><link rel="stylesheet" href="media/tour.css?v=2"></head>
 <body><header>
 <a href="#top" class="brand"><svg viewBox="0 0 40 40" width="37" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 36V12H12V4H37V36ZM8 36V18H30V36M16 36V25H23V36M12 12H37M31 12V4"/></svg><b>庭 序</b></a>
 <nav><a href="#gallery">效果图</a><a href="#plans">图纸</a><a href="cad.html">CAD</a><a href="#model">三维分层</a><a href="#visit">全景看房</a><a href="#movie">漫游</a></nav>
@@ -14,7 +14,7 @@
 <p>从菜畦和水边的长凳出发，穿过会客厅，沿楼梯走向日光露台。这座向南的家，把待客、休息和爱好安放在不同楼层。</p>
 <div class="links"><a href="#visit">进入全景看房 <span>↗</span></a><a href="#plans">看平面图</a></div>
 <small class="meta">2027.01.01 &nbsp; / &nbsp; 私宅建筑与庭院概念方案</small></div>
-<div class="cover"><img src="media/front.webp" fetchpriority="high" alt="南立面与入户庭院"><button onclick="gallery(0,true)" aria-label="放大南立面">＋</button></div>
+<div class="cover"><img src="media/real-front.webp" fetchpriority="high" alt="南立面与入户庭院 AI 写实示意"><span class="coverCaption">南立面　/　AI 写实示意</span><button onclick="openImage('media/real-front.png','南立面 · AI 写实示意')" aria-label="放大南立面">＋</button></div>
 </section>
 <div class="numbers"><div><b>300 <em>㎡</em></b>宅基地</div><div><b>150 <em>㎡</em></b>建筑占地</div><div><b>150 <em>㎡</em></b>院落及通道</div><div><b>3 + 1</b>地上与地下</div><div><b>57.5 <em>㎡</em></b>南向露台</div></div>
 <section id="gallery" class="wrap">
@@ -22,7 +22,7 @@
 <div class="galleryGrid">
 <button class="bigimg" id="openGallery"><img loading="lazy" id="galleryImg" alt=""><span>全屏查看　↗</span></button>
 <aside><small id="indexN"></small><h3 id="galleryTitle"></h3><p id="galleryText"></p>
-<div class="arrows"><button onclick="gallery(g-1)" aria-label="上一张">←</button><button onclick="gallery(g+1)" aria-label="下一张">→</button></div></aside>
+<a href="#compare" class="material" onclick="compare(comparisons.findIndex(a=>a[0]===views[g][0]))">查看写实对照　↘</a><div class="arrows"><button onclick="gallery(g-1)" aria-label="上一张">←</button><button onclick="gallery(g+1)" aria-label="下一张">→</button></div></aside>
 </div></section>
 <section id="plans" class="paper"><div class="wrap">
 <div class="head"><div><small>02　 /　 DRAWINGS</small><h2>建筑与庭院图纸</h2></div><a href="drawings/Atlas.pdf" target="_blank">打开 A3 图册 ↗</a></div>
@@ -35,22 +35,51 @@
 <div class="floorInfo"><div><h3 id="floorTitle"></h3><p id="floorText"></p></div><button id="iso" onclick="openImage('media/ax'+(activeFloor+1)+'.png','分层轴测示意')">查看轴测图 ↗</button></div>
 </section>
 <section id="visit" class="dark"><div class="wrap">
-<div class="head"><div><small>04　 /　 360° TOUR</small><h2>站在房间里看</h2></div><div class="tabs" id="panoNav"></div></div>
-<div class="stage" id="pano"><canvas id="sphere" aria-label="可拖动全景" tabindex="0"></canvas>
-<div id="loading">正在准备全景</div>
-<div class="control"><button onclick="fov(-9)">＋</button><button onclick="fov(9)">−</button><button onclick="choose(pos)">复位</button><button onclick="fullscreen('pano')">全屏</button></div>
-<button id="nextPoint" onclick="choose((pos+1)%spots.length)"></button></div>
-<p>单指或鼠标拖动环视，双指或滚轮缩放。选择场景名称或画面右下角的箭头移步。</p>
+<div class="head"><div><small>04　 /　 VIRTUAL TOUR</small><h2>走进庭序</h2></div><div class="tourIntro">4 层　·　36 个全景位置　·　360° 环视</div></div>
+<div id="tourBody">
+<div class="stage" id="pano">
+<canvas id="sphere" aria-label="全景，拖动或用方向键转向" tabindex="0"></canvas>
+<div id="spots"></div>
+<div id="cameraShade"></div>
+<div class="topHUD">
+<button id="location" title="选择位置"><i id="floorID">1F</i><b id="roomName">南庭院</b><span>⌄</span></button>
+<div class="setting">
+<label id="qualityHolder"><select id="quality" aria-label="全景画质"><option value="lite">流畅</option><option value="high">高清</option></select></label>
+<button id="look" aria-pressed="true" title="切换自然写实与原始渲染">写实</button>
+<button id="expandVR" aria-label="切换全屏" title="全屏"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+</div></div>
+<button id="minimap" aria-label="展开楼层地图"><svg id="mini"></svg><span>楼层地图　↗</span></button>
+<div id="zoomer"><button onclick="fov(-9)" aria-label="放大">＋</button><button onclick="fov(9)" aria-label="缩小">−</button><button id="resetView" aria-label="复位" title="复位">◎</button></div>
+<div class="bottomHUD"><button id="last" aria-label="回上一个位置" title="返回上一点">↶</button><button id="allRooms">全部房间</button><div id="routes" aria-label="相邻空间"></div></div>
+<div id="loading" role="status">准备全景…</div><button id="retry" hidden>重新加载</button>
+<div id="mapPopup" hidden>
+<div class="mapTitle"><div><small>FLOOR GUIDE</small><h3>楼层地图</h3></div><button id="closeMap" aria-label="关闭地图">×</button></div>
+<div id="mapFloors"></div>
+<div id="mapColumns"><div id="mapStage"><svg id="largePlan"></svg></div><div id="roomList"></div></div>
+<div class="mapNotes">点击地图圆点或房间名到达该位置。扇形表示当前朝向。</div>
+</div>
+</div></div>
+<div class="walkHelp"><span>点地面箭头移步，拖动环视，双指或滚轮缩放。点小地图可跨层定位。</span><span id="resNote" aria-live="polite"></span></div>
+<p class="walkFoot">全景采用模型定点渲染。写实模式实时调整色彩、明暗和细节，切回原色可对照。二层家庭厅入口净宽待复核，使用地图跳转。</p>
 </div></section>
+<section id="compare" class="wrap">
+<div class="head"><div><small>04B　 /　 MATERIAL STUDIES</small><h2>材质与光线对照</h2></div><div class="tabs" id="compareNav"></div></div>
+<div id="comparePanel">
+<img id="cg" alt="模型原始渲染" loading="lazy" src="media/living.jpg"><img id="real" alt="AI 写实材质示意" loading="lazy" src="media/real-living.webp">
+<b>原始渲染</b><b>AI 写实示意</b><div id="divider"><span>‹　›</span></div>
+<input id="reveal" type="range" min="0" max="100" value="40" aria-label="拖动比较原始渲染和 AI 写实示意">
+</div>
+<div class="walkHelp"><span>左右拖动分界线比较同一视角。AI 示意图可能改变局部陈设和材质细节，空间关系以模型和图纸为准。</span><a id="realFile" download href="media/real-living.png">下载写实图 ↓</a></div>
+</section>
 <section id="movie" class="wrap"><div class="head"><div><small>05　 /　 SHORT FILM</small><h2>五个停驻点，一次漫游</h2></div><a href="media/Tour.mp4" download>保存影片 ↓</a></div>
 <video controls playsinline preload="none" poster="media/aerial.webp" src="media/Tour.mp4"></video>
 </section>
 <section id="files" class="paper"><div class="wrap">
-<div class="head"><div><small>06　 /　 ARCHIVE</small><h2>项目文件</h2></div><small>R 01　 /　 2027.01.01</small></div>
+<div class="head"><div><small>06　 /　 ARCHIVE</small><h2>项目文件</h2></div><small>R 02　 /　 2027.01.01</small></div>
 <a class="cadLink" href="https://github.com/liley2333/20270101-tingxu-house/archive/refs/heads/main.zip">下载全部项目　·　ZIP　↓</a><div class="downloads"><a href="cad.html">CAD 在线查看<small>图层　/　测距</small>↗</a><a href="https://github.com/liley2333/20270101-tingxu-house" target="_blank" rel="noopener">浏览项目仓库<small>GITHUB</small>↗</a><a href="drawings/Atlas.pdf" target="_blank">设计图册<small>PDF　 /　 8 张 A3</small>↗</a><a href="drawings/Courtyard.dxf" download>分层 CAD 总图<small>DXF　 /　 1∶1 毫米</small>↓</a><a href="model/Courtyard.blend" download>可编辑模型<small>BLENDER　 /　 4.3</small>↓</a><a href="drawings/Portfolio.pdf" target="_blank">设计汇报册<small>PDF　 /　 效果图与图纸</small>↗</a><a href="media/Tour.mp4" download>漫游影片<small>MP4　 /　 1080P</small>↓</a><a href="Guide.txt" target="_blank">设计说明与交付清单<small>TXT　 /　 中文</small>↗</a></div>
-<details id="assets"><summary>按文件下载　/　原尺寸效果图、全景、工程与脚本</summary><div class="downloads" id="allFiles"></div></details><p>本方案用于空间推敲与业主讨论。场地、道路、树木和远景为设计假设。建造前须核实宅基地红线、当地审批、地质与地下水、建筑结构、消防疏散及给排水条件。概念图不可直接用于施工。</p></div></section>
+<details id="assets"><summary>按文件下载　/　效果图、AI 写实图、全景、工程与脚本</summary><div class="downloads" id="allFiles"></div></details><p>本方案用于空间推敲与业主讨论。场地、道路、树木和远景为设计假设。建造前须核实宅基地红线、当地审批、地质与地下水、建筑结构、消防疏散及给排水条件。概念图不可直接用于施工。</p></div></section>
 </main><footer>庭序　 /　 COURTYARD HOUSE <a href="#top">返回顶部　↑</a></footer>
 <dialog id="light"><div id="large"><img id="zoomImg" alt=""></div><div class="bar"><b id="lightTitle"></b><button onclick="magnify(1.25)">＋</button><button onclick="magnify(.8)">−</button><button onclick="magnify(0)">适合窗口</button><button onclick="document.querySelector('#light').close()">关闭 ×</button></div></dialog>
-<script src="media/app.js"></script><script src="media/archive.js"></script></body></html>
+<script src="media/app.js?v=2"></script><script src="media/archive.js?v=2"></script><script src="media/rooms.js"></script><script src="media/walk.js?v=2"></script></body></html>
 
 
